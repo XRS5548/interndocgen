@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 50px;
+      line-height: 1.8;
+      color: #222;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+    }
+
+    .title {
+      font-size: 25px;
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      border: 1px solid #ddd;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 80px;
+    }
+
+    .small {
+      color: gray;
+      font-size: 13px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <div>
+      <div class="logo">
+        SQROCK
+      </div>
+      <div class="small">
+        IT Solutions
+      </div>
+    </div>
+    <div>
+      Offer ID:
+      <b>
+        {{offerId}}
+      </b>
+    </div>
+  </div>
+
+  <div class="title">
+    INTERNSHIP OFFER LETTER
+  </div>
+
+  <p>
+    Dear
+    <b>
+      {{name}}
+    </b>,
+  </p>
+
+  <p>
+    We are pleased to offer you the role of
+    <b>
+      {{position}}
+    </b>
+    at
+    <b>
+      SQROCK IT Solutions
+    </b>.
+  </p>
+
+  <p>
+    Internship Duration:
+    <b>
+      {{duration}}
+    </b>
+  </p>
+
+  <p>
+    Date of Joining:
+    <b>
+      {{doj}}
+    </b>
+  </p>
+
+  <div class="card">
+    Location: {{location}}
+  </div>
+
+  <div class="footer">
+    <div>
+      <div class="small">
+        HR Manager
+      </div>
+      <br />
+      <b>
+        {{hrName}}
+      </b>
+    </div>
+    <div>
+      SQROCK
+    </div>
+  </div>
+</body>
+
+</html>

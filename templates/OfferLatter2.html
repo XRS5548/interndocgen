@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #e8e4dc;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 30px 16px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1000px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 80px rgba(0,0,0,0.18);
+  }
+
+  /* ── Gold corner decorations ── */
+  .corner-tl {
+    position: absolute;
+    top: 0; left: 0;
+    width: 160px; height: 160px;
+    pointer-events: none;
+  }
+  .corner-br {
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 160px; height: 160px;
+    pointer-events: none;
+  }
+
+  /* ── Dark teal accent blocks ── */
+  .accent-tl {
+    position: absolute;
+    top: -18px; left: -18px;
+    width: 110px; height: 110px;
+    background: #1a3a3a;
+    transform: rotate(45deg);
+    z-index: 1;
+  }
+  .accent-tl2 {
+    position: absolute;
+    top: 30px; left: -30px;
+    width: 80px; height: 80px;
+    background: #c9a84c;
+    transform: rotate(45deg);
+    z-index: 0;
+  }
+  .accent-br {
+    position: absolute;
+    bottom: -18px; right: -18px;
+    width: 110px; height: 110px;
+    background: #1a3a3a;
+    transform: rotate(45deg);
+    z-index: 1;
+  }
+  .accent-br2 {
+    position: absolute;
+    bottom: 30px; right: -30px;
+    width: 80px; height: 80px;
+    background: #c9a84c;
+    transform: rotate(45deg);
+    z-index: 0;
+  }
+
+  /* ── Subtle diagonal watermark lines ── */
+  .watermark-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.045;
+    background: repeating-linear-gradient(
+      135deg,
+      #c9a84c 0px,
+      #c9a84c 1px,
+      transparent 1px,
+      transparent 28px
+    );
+  }
+
+  /* ── Content wrapper ── */
+  .content {
+    position: relative;
+    z-index: 2;
+    padding: 40px 56px 48px 56px;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-top: 16px;
+  }
+  .brand-block{
+    margin-left: 50px;
+  }
+
+  .brand-block .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: #1a3a3a;
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+  .brand-block .brand-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    color: #c9a84c;
+    letter-spacing: 3px;
+    margin-top: 4px;
+    text-transform: uppercase;
+  }
+
+  .contact-block {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    color: #555;
+    text-align: right;
+    line-height: 1.8;
+  }
+
+  /* ── Gold divider ── */
+  .gold-divider {
+    height: 2px;
+    background: linear-gradient(90deg, #c9a84c 0%, #f0d080 50%, #c9a84c 100%);
+    margin: 22px 0 28px 0;
+    border-radius: 2px;
+  }
+
+  /* ── Page title (moved to right) ── */
+  .letter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    text-align: right;
+    color: #1a1a1a;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    border-right: 3px solid #c9a84c;
+    padding-right: 20px;
+  }
+
+  /* ── To + date row ── */
+  .to-date {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .to-block .label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: #c9a84c;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .to-block .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    color: #1a1a1a;
+    font-weight: 700;
+  }
+  .to-block .addr {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: #666;
+    margin-top: 2px;
+  }
+  .date-block {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: #555;
+    text-align: right;
+    padding-top: 4px;
+  }
+
+  /* ── Salutation ── */
+  .salutation {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin-bottom: 16px;
+  }
+
+  /* ── Body text ── */
+  .body-para {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15.5px;
+    color: #333;
+    line-height: 1.85;
+    margin-bottom: 18px;
+  }
+  .body-para b {
+    color: #1a1a1a;
+    font-weight: 700;
+  }
+
+  /* ── Details card ── */
+  .details-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #c9a84c;
+    margin-bottom: 10px;
+  }
+
+  .details-card {
+    border: 1px solid #e0d5b8;
+    border-left: 3px solid #c9a84c;
+    border-radius: 4px;
+    padding: 16px 22px;
+    background: #faf8f3;
+    margin-bottom: 20px;
+  }
+  .detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    color: #333;
+    line-height: 1.7;
+  }
+  .detail-row::before {
+    content: '◆';
+    color: #c9a84c;
+    font-size: 7px;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .detail-row b { color: #1a1a1a; font-weight: 700; }
+
+  /* ── Footer / signature with image ── */
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid #e8e0cc;
+  }
+
+  .sig-block {
+    position: relative;
+  }
+  
+  .sig-block .sig-role {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    color: #c9a84c;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  
+  /* Signature image style */
+  .signature-image {
+    width: 140px;
+    height: auto;
+    margin-bottom: 5px;
+    display: block;
+  }
+  
+  .sig-block .sig-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: #1a3a3a;
+    margin-top: 5px;
+  }
+  
+  .sig-block .sig-company {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    color: #888;
+    margin-top: 2px;
+  }
+
+  .brand-stamp {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a3a3a;
+    letter-spacing: 3px;
+    opacity: 0.18;
+    user-select: none;
+  }
+
+  .offer-id {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    color: #aaa;
+    text-align: right;
+    margin-top: 14px;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Decorative corners -->
+  <div class="accent-tl2"></div>
+  <div class="accent-tl"></div>
+  <div class="accent-br2"></div>
+  <div class="accent-br"></div>
+  <div class="watermark-lines"></div>
+
+  <!-- Gold border lines -->
+  <svg style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;" xmlns="http://www.w3.org/2000/svg">
+    <!-- top line -->
+    <line x1="130" y1="10" x2="784" y2="10" stroke="#c9a84c" stroke-width="1.5" opacity="0.5"/>
+    <!-- bottom line -->
+    <line x1="10" y1="1113" x2="665" y2="1113" stroke="#c9a84c" stroke-width="1.5" opacity="0.5"/>
+    <!-- left line -->
+    <line x1="10" y1="130" x2="10" y2="1113" stroke="#c9a84c" stroke-width="1.5" opacity="0.5"/>
+    <!-- right line -->
+    <line x1="784" y1="10" x2="784" y2="993" stroke="#c9a84c" stroke-width="1.5" opacity="0.5"/>
+  </svg>
+
+  <div class="content">
+    <!-- Header -->
+    <div class="header">
+      <div class="brand-block">
+        <div class="brand-name">SQROCK</div>
+        <div class="brand-sub">IT Solutions</div>
+      </div>
+      <div class="contact-block">
+        +91-XXXXXXXXXX<br>
+        hr@sqrock.cloud<br>
+        Jaipur, Rajasthan
+      </div>
+    </div>
+
+    <div class="gold-divider"></div>
+
+    <!-- Title - moved to right side -->
+    <div class="letter-title">Internship Offer Letter</div>
+
+    <!-- To + Date -->
+    <div class="to-date">
+      <div class="to-block">
+        <div class="label">To</div>
+        <div class="name">{{name}}</div>
+      </div>
+      <div class="date-block">{{date}}</div>
+    </div>
+
+    <!-- Salutation -->
+    <div class="salutation">Dear <b>{{name}}</b>,</div>
+
+    <!-- Body -->
+    <p class="body-para">
+      We are pleased to offer you the position of <b>{{position}}</b> Intern at
+      <b>SQROCK IT Solutions</b>. Your skills and enthusiasm make you a valuable addition
+      to our team, and we look forward to your contributions during this internship.
+    </p>
+
+    <!-- Details -->
+    <div class="details-label">Details of the Offer</div>
+    <div class="details-card">
+      <div class="detail-row"><b>Position:</b>&nbsp;{{position}} Intern</div>
+      <div class="detail-row"><b>Internship Duration:</b>&nbsp;{{duration}}</div>
+      <div class="detail-row"><b>Date of Joining:</b>&nbsp;{{doj}}</div>
+      <div class="detail-row"><b>Work Location:</b>&nbsp;{{location}}</div>
+      <div class="detail-row"><b>Stipend:</b>&nbsp;As per internship program terms</div>
+    </div>
+
+    <!-- Footer / Signature with image -->
+    <div class="footer">
+      <div class="sig-block">
+        <div class="sig-role">FOUNDER</div>
+        <!-- Signature Image -->
+        <img src="https://res.cloudinary.com/dktfgs8ib/image/upload/v1779373783/sign_z23o7g.png" alt="Signature" class="signature-image" />
+        <div class="sig-name">{{hrName}}</div>
+        <div class="sig-company">SQROCK IT Solutions</div>
+      </div>
+      <div class="brand-stamp">SQROCK</div>
+    </div>
+
+    <div class="offer-id">Offer ID: {{offerId}}</div>
+  </div>
+
+</div>
+</body>
+</html>
